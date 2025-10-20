@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.createElement Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            padding: 8px 16px;
+            background-color: #a0a0a0;
+            border: none;
+            margin: 5px;
+            cursor: pointer;
+            opacity: 1;
+            transition: all 0.2s;
+        }
+
+        button:hover,
+        a:hover {
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background-color: green;
+            color: #fff;
+        }
+
+        .btn-rounded {
+            border-radius: 20px;
+        }
+
+        .btn-bordered {
+            border: 2px solid;
+            background-color: transparent;
+            color: black;
+        }
+
+        .btn-bordered:hover {
+            border-color: rgba(129, 199, 129);
+        }
+
+        .s {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .m {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .l {
+            padding: 14px 24px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Viết code tại đây -->
+    <div id="root"></div>
+
+    <!-- React CDN dev -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel CDN  -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const Button = ({ children, primary, rounded, bordered, size = "m", href, ...passProps }) => {
+            const classNames = ["btn"];
+            if (primary) classNames.push("btn-primary");
+            if (rounded) classNames.push("btn-rounded");
+            if (bordered) classNames.push("btn-bordered");
+            classNames.push(size);
+            const Tag = href ? "a" : "button";
+
+            return <Tag
+                {...passProps}
+                href={href}
+                className={classNames.join(" ")}
+            >{children}</Tag>
+        }
+
+        const div = (
+            <>
+                <Button type="button" >Button 1</Button>
+                <Button primary type="submit" rounded bordered>Button 2</Button>
+                <Button rounded >Button 3</Button>
+                <Button bordered >Button 4</Button>
+                <Button primary href={"https://google.com"} target="_blank">Button 5</Button>
+                <Button primary size="s">Button S</Button>
+                <Button primary size="l">Button L</Button>
+            </>
+        )
+        const root = ReactDOM.createRoot(document.querySelector("#root"));
+
+        root.render(div)
+    </script>
+</body>
+
+</html>
